@@ -4,7 +4,11 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 
 | Lượt | Phần | Commit trước khi giao | Chế độ | Tệp agent đổi | Kết quả npm test | Quyết định | Lý do và bằng chứng |
 |---|---|---|---|---|---|---|---|
+| 1 | A | `aa8ccdc` | Lập kế hoạch (Plan) - Antigravity | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff chỉ thêm thân hàm `filterByStatus` trong `src/filters.js`; 3 test phần A và 4 test cũ qua; thử `' Done '` ra T3, trả mảng mới (không tham chiếu `tasks`), dữ liệu bẩn `done:'false'` và `1` vào active |
 
 ## Yêu cầu đã gửi
 
 Chép nguyên văn từng yêu cầu đã gửi cho agent, mỗi lượt một mục `### Lượt n`.
+
+### Lượt 1
+Chỉ sửa `src/filters.js` để cài đặt `filterByStatus(tasks, status)`: chỉ coi `done === true` là đã xong (`false`, `'false'`, `1`, `undefined` là chưa xong); `status` trim hai đầu và không phân biệt hoa thường (`'all'`, `'active'`, `'done'`), giá trị khác (kể cả không truyền, `null`, số) trả mọi việc không lỗi; luôn trả mảng mới giữ nguyên thứ tự và không đổi dữ liệu gốc.
